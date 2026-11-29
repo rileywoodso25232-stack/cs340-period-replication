@@ -18,6 +18,9 @@ versions, workload acquisition, settings and complete deviation table.
 Paper vs. Ours table on matching metrics/settings, at least three independent
 runs, mean and standard deviation, clear figures and links to original logs.
 
+See the [Results and Threats to Validity draft](results-and-validity.md).
+Renumber its figures and tables when integrating it into the final report.
+
 ## 4. Analysis of discrepancies
 
 Per-claim verdict, absolute/relative gaps, controlled checks supporting each

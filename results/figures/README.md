@@ -14,3 +14,12 @@
   不同主机不可直接比较。
 - 本机没有 matplotlib；SVG 由脚本用标准库生成，PNG 由 Edge headless 从同一 SVG 渲染，
   两者内容一致。图表中的“paper”值来自论文表一第 8 页 Period/Serial 合并列。
+
+## 表二 reorder 系列
+
+- `table2-schedules.svg` / `.png`：比较 PERIOD 与 Serial 候选在四个线程规模下的总调度数。
+  纵轴为对数刻度，每组 3 次，点为均值，样本标准差均为 0，误差条与点重合。
+  横向虚点线为 10,000 的配置预算，空心点表示 Serial 候选在 `reorder_10`
+  的 3 次尝试均未检出，图中保留驱动记录的 10,001。
+- 数据源为[正式批次摘要](../raw/local-table2-local-comparison-20261118/summary_by_case.csv)。
+  安装 Matplotlib 后，在仓库根目录运行 `python scripts/make_table2_figure.py` 生成两种格式。
