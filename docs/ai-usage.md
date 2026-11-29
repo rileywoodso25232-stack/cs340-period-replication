@@ -1,5 +1,12 @@
 # AI usage record
 
+## 2026-11-29 表二图表与英文报告章节
+
+- OpenAI Codex 根据已归档的表一、表二结果编写英文 Results 和 Threats to Validity 草稿，
+  从正式表二摘要生成总调度数图和绘图脚本。
+- 图表与正文的数字由 Codex 对照归档数据核验。本次未运行新的基准实验。
+  英文正文和图表待成员审阅后纳入最终报告。
+
 ## 2026-11-21 表二 PR 主线同步
 
 | Date | Tool | Assistance | Human verification | Scope limitation |
