@@ -8,7 +8,7 @@
 刘竞辰的正式表一共 **50 次尝试、48 次纳入统计**，一次 dry-run 中止与一次无效重放均留存。
 表二覆盖 reorder_3/4/5/10，PERIOD 与 Serial 候选各 3 次，共 24 次搜索，21 次检出并重放确认、3 次未检出。
 C1/C2 均为 partially supported（scoped）。Serial reorder_5 的错误调度均值为 816.67，论文值为 816。
-15265 的早触发机制仍未完全定位。拓展与交付整理安排在下周发布。
+15265 的早触发机制仍未完全定位。深度上限拓展实验已于 2026 年 12 月 3 日完成归档，复现流程验收与最终仓库整理仍待完成。
 
 - [表二结果与对照](results/processed/table2-paper-vs-ours.md) · [提交摘要与更正](docs/table2-submission-summary.zh-CN.md)
 - [本机正式表一](results/raw/local-table1-local-runs-20261118-scoped/README.md) · [成员贡献](docs/team.md)
@@ -52,6 +52,17 @@ C1/C2 均为 partially supported（scoped）。Serial reorder_5 的错误调度�
 **完整性验收：** 2026 年 11 月 21 日，对 `table1-integration` 分支执行归档核验。清单记录 785 个文件，785 个 SHA256 全部匹配，失败数为 0。
 
 该结果证明归档文件与校验清单一致，不代表所有实验指标与论文完全一致。实验结论必须结合对应批次、实验配置、候选驱动和已记录的偏差分别解释。
+### 深度上限拓展实验
+
+吴明阳于 2026 年 11 月 13 日对三个 CVE 开展深度 1–5 的对照实验，每个设置保留三次完成运行，中止与替补记录单独保留。材料于 2026 年 12 月 3 日归档。
+
+- [实验设置、结果与局限](docs/depth-extension-20261113.md)
+- [原始日志与重放记录](results/raw/ext-depth-2026-11-13/)
+- [逐轮结果](results/processed/extension-per-run.csv)
+- [统计汇总](results/processed/extension-summary.csv)
+
+本批次与 11 月 21 日正式表一实验分别保存，不合并统计。原始运行脚本尚未在备份中找到，完整的干净环境复现流程仍待验证。
+
 
 ## 复现范围
 
