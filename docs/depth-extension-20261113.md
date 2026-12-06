@@ -57,8 +57,11 @@ must not be interpreted as zero.
 
 - Depth 1 did not detect the bugs in the three selected benchmarks.
 - The original batch notes report detection beginning at depth 2.
-- The batch notes report that the first detected error position
-  remained unchanged across depth settings where detection occurred.
+- First-error indices were generally stable, except for
+  CVE-2017-15265 at depth 2/run4, which recorded its first error
+  at schedule 9 rather than 11. The schedule-9 observation was
+  not confirmed in ten replay attempts. Search-recorded errors
+  and replay-confirmed failures are distinguished here.
 - From depth 3 onward, total explored schedules saturated at
   19 for CVE-2016-7911, 42 for CVE-2016-9806 and
   96 for CVE-2017-15265.

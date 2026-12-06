@@ -7,11 +7,16 @@ team announcements if they change. This file is a plan, not a progress claim.
 | --- | --- | --- |
 | Team formation | 2026-10-25 | Four members and submitted repository URL |
 | Last paper change | 2026-11-01 | Go/no-go based on reproducible smoke runs |
-| Presentation | 2026-12-01 | Final report/materials and `v1.0` delivery |
+| Presentation | 2026-12-01 (tentative handout date) | English presentation and Q&A |
+| Final repository check | 2026-12-06 (later teaching-team email) | Final code and remote `v1.0` tag; weekly check time 23:59 |
+| Separate final report | 2026-12-15 (later deadline confirmed by the group) | English PDF submitted separately |
 | Weekly repository check | Every Sunday, 23:59 | Meaningful work pushed during that week |
 
-The handout does not establish a separate report deadline in this table. Confirm
-the final submission time and presentation rules from later instructions.
+The original handout did not specify a separate report deadline. The final
+repository check date follows Xuan Xie's later email (checks on November 29 and
+December 6; finalize code and add v1.0 at the last check). The separate report
+deadline is recorded from the group's later course information; it is not inferred
+from the presentation date. See presentation/README.md for the supplied format.
 
 ## Suggested work sequence
 

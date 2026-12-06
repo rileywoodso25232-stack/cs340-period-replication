@@ -9,7 +9,7 @@
 - Preserved license: [licenses/PERIOD-MIT.txt](licenses/PERIOD-MIT.txt).
 - Source acquisition: `python scripts/fetch_upstream.py`.
 - Local location: `third_party/PERIOD/` (excluded from the group repository).
-- Current upstream modifications: none. The scaffold does not bundle upstream code.
+- Archived adaptations include IPC-compatible PERIOD and Serial candidate drivers. See [patch provenance](src/patches/teammate-ipc-compat/README.md), [Serial archive provenance](docs/table1-final/driver-provenance/README.md), and [modification records](docs/upstream-modifications.csv). Exact source provenance must be read per batch; a fixed starting commit is not proof of paper-artifact equivalence.
 
 The commit is a fixed starting reference verified during repository setup. It is
 not asserted to be the exact submission-time artifact used by the authors.

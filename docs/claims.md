@@ -23,9 +23,12 @@ budget, depth limits of 5 (CVE) and 3 (SCTBench), and ten repeated runs. Record
 deviations when using another setup or fewer runs. Three runs meet the course's
 minimum; they do not duplicate the paper's ten-run protocol.
 
-Frozen subjects are CVE-2016-7911, CVE-2016-9806 and CVE-2017-15265 for
-PERIOD in Table 1, the first two CVEs for the Serial candidate, and reorder_3/4/5/10
-for both candidates in Table 2. Formal configurations retain the exclusions.
+Scope is batch-specific. The November 18 scoped Table 1 batch includes PERIOD
+on all three CVEs and the Serial candidate on the first two CVEs. The independent
+November 21 archive includes PERIOD and Serial-compatible runs on all three CVEs.
+Neither batch replaces or validates exclusions in the other. Table 2 covers
+reorder_3/4/5/10 for both candidates. Read each batch's protocol and exclusions
+before using its statistics.
 
 Use supported, partially supported, not supported, or inconclusive as final
 verdicts. Subset results support only the declared subset. No current experiment
