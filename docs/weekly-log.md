@@ -26,7 +26,7 @@
 ## 2026-12-06：刘竞辰交付核对材料入库
 
 - 刘竞辰提交表一、表二和独立拓展的交付核对文档 [7140f2b](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/7140f2b73891f5ab90b9cb61e0db50a7a2c800b4)，吴明阳合并 PR #12，见 [01133e9](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/01133e95ee776937f0cc9dcfe410b0d866a8db93)。
-- 文档见[交付复核](replication-submission-review.md)。其中独立拓展的结果为已上传的文字摘要，缺少对应原始证据入口；不作为新补齐的可复算实验归档，也不与吴明阳深度拓展混用。
+- 刘竞辰另记录了 11 月 20 日的工作负载与搜索深度拓展。12 月 6 日入库的是文字摘要，原始证据路径待补。见[拓展入口](../experiments/extension/README.md)及[交付复核中的 Extension 一行](replication-submission-review.md)。
 - 同日江贶恒 L1 示例通过 PR #6 合并 [2cd89c1](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/2cd89c10a96a941f532aa051f3c4b51a50feb39b)；冲突处理提交为 [4a71f6f](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/4a71f6f373ff58005da6f74e97c29aa2fe910f41)、[c022aa1](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/c022aa1e1b639111fbdd6b015b07e3d3e490871d)。署名更正经 PR #13 合并 [349d432](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/349d432b776769b4ad727f9f4389ebcc98fb8cab)，详见同日更正条目。
 
 ## 2026-12-03：吴明阳深度拓展实验归档
