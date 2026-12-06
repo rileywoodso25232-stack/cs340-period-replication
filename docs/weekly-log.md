@@ -56,7 +56,7 @@
 
 ## 2026-11-21：Table 1 最终归档与完整性验收
 
-> 日期与提交号更正（2026-12-06）：本条保留当时的整理记录；正式材料实际入库与合并记录见下方 2026-11-29 条目。原文的 `8c9d1b0`、`82c26c4`、`9e78249` 未在本分支可达的提交历史中找到，不作为本次交付的可核验证据。785 项哈希通过是当时的检查记录，本轮未重新执行该整包校验。
+> 日期与提交号更正（2026-12-06）：本条保留当时的整理记录；正式材料实际入库与合并记录见上方 2026-11-29 条目。原文的 `8c9d1b0`、`82c26c4`、`9e78249` 未在本分支可达的提交历史中找到，不作为本次交付的可核验证据。785 项哈希通过是当时的检查记录，本轮未重新执行该整包校验。
 
 - 完成 Table 1 最终实验材料的分批归档，保留 PERIOD、Serial、Native 的原始实验数据、处理结果及审计证据。
 - 吴明阳（1240014957）负责整理并上传 Table 1 实验证据，采用分批提交方式保留原始材料和 Git 历史。
@@ -71,7 +71,7 @@
 
 ## 2026-11-21：表二提交摘要复核
 
-- [PR #5](https://github.com/rileywoodso25232-stack/cs340-period-replication/pull/5) 已发起，目标为 `main`。主线同步提交为 [b16e2e0](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/b16e2e007df7e5acc6fa3e45eb0622602e85be82)，README、AI 使用记录和周报三处冲突已解决，双方记录与原始证据已核对保留。PR 处于开放审阅状态。
+- [PR #5](https://github.com/rileywoodso25232-stack/cs340-period-replication/pull/5) 已发起，目标为 `main`。主线同步提交为 [b16e2e0](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/b16e2e007df7e5acc6fa3e45eb0622602e85be82)，README、AI 使用记录和周报三处冲突已解决，双方记录与原始证据已核对保留。开立记录属当时状态，吴明阳于同日合并，见 [1c038f8](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/1c038f8adfbdccf83435be5cad288032f98a3b58)。
 - 摘要与贡献更正已于本日推送，提交为 [0e98854](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/0e9885498246df2abd89ed3a4d19f104a826608c)，已从 GitHub 回读核验。
 - 本次按用户要求把主线 9287fe4 合入表二分支，解决 README、AI 使用记录和周报冲突，双方原始证据按来源保留。PR 的说明覆盖本分支累计的 IPC、表一、分析和表二工作。
 
@@ -105,7 +105,7 @@
   完成轮全部 96/1/首次 11；正式交错批次有 1 invalid replay 和一次错误 3。
   交错可能是因素但 n=10 不定论；dry-run 中止仍出现。
 - CC2（同/新 IPC 命名空间重放，改变状态隔离）：4 次可比较，同命名空间确认 3/4，
-  新命名空间确认 4/4；状态隔离假设不支持，早触发更像目标时序假阳性。
+  新命名空间确认 4/4；这组小样本无法判定状态隔离是否影响罕见早触发，原因仍未确认。
 - 首次 CC2 脚本 rc=126 的失败证据已归档，不用于结论。
 - 结论写入 `docs/analysis.md`；C1 仍为 partially supported（scoped）。
 - 证据：[solo](../results/raw/local-table1-15265-solo-20261118/README.md)、
@@ -161,6 +161,8 @@
 - 本机 IPC 验证提交为 `a246883`，随表二累计分支发布。日期核对：本条工作日期按原记录保留为 11 月 15 日；该提交的北京时间为 11 月 16 日 22:20，两者不混写。
 
 ## 2026-11-14：Table 1 子集复核与深度 5 检查
+
+- 执行和材料提交人为吴明阳。PR #4 的部分补充提交及刘竞辰的合并发生在北京时间 11 月 15 日凌晨，见 [65c2712](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/65c2712aae568e374a4f98d93d98d4967a000580)、[9287fe4](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/9287fe43e351c650e6d48311e9368062b07f07e6)。
 - Table 1 深度 3 复核：三个用例各三轮，九轮全部完成，零超时。逐轮数据见 [复核说明和统计](../results/raw/table1-verification/README.md)。
 - 深度 5 检查：十轮尝试，九轮完成，完成轮次零超时。15265 第 2 轮因 ASan 报错中止，保留在逐轮表中，排除出完成轮次统计。十份原始日志已在本地核对 SHA-256，具体驱动版本待核实。见 [深度 5 说明、统计和校验记录](../results/raw/depth5-verification/README.md)。
 - 计时口径：7911 的 11 月 13 日原始第 1 轮墙钟时间包含等待按键，排除出耗时比较。原始日志和调度计数保留。组员独立复核待完成。
@@ -191,7 +193,7 @@
 - Native 补充对照：三组各 1000 次原生执行，均 0 断言、0 超时、0 其他运行错误；对应旧 PERIOD 三组各 27 个调度、6 个失败调度、0 超时。
 - 后续发现旧 Python 驱动数组布局与目标运行时不一致，上述 PERIOD 数据留作历史预实验，不与修复后结果合并。Native 是本次自定义配置，未宣称复现论文全部基线。
 - 证据：[Docker 预实验](../results/raw/docker-reorder3-20261105/README.md)、[Native 补充对照](../results/raw/reorder3-native-period-20261105/README.md)。
-- 今日提交采用 GitHub 网页分批上传并创建同一个 PR；本地 Git 暂存状态不作为已上传证明。PR 链接待创建后补充。
+- 今日提交采用 GitHub 网页分批上传并创建同一个 PR；本地 Git 暂存状态不作为已上传证明。合并记录见下方 11 月 7 日补记。
 ### 2026-11-07 后续更新
 
 - 11 月 5 日的实验材料已通过 [PR #3](https://github.com/rileywoodso25232-stack/cs340-period-replication/pull/3) 合并至 `main`，罗力汗完成了 PR 审核。
@@ -230,7 +232,7 @@
 
 ## 提交索引（截至本轮核对前）
 
-以下索引覆盖本轮读取的收尾分支全部 86 个可达提交，从建库到 `77d262d`，用于核对日期与内容是否遗漏。时间取 Git committer 字段并转换为北京时间，不等同于实验执行时间或推送时间。合并标题中的 PR #6 操作人误署名，按上方更正条目解释；原始提交标题不改写。本次日志修订自身的提交由 GitHub 历史继续记录。
+以下索引覆盖本轮读取的收尾分支全部 88 个可达提交，从建库到 `5726ec0`，用于核对日期与内容是否遗漏。时间取 Git committer 字段并转换为北京时间，不等同于实验执行时间或推送时间。合并标题中的 PR #6 操作人误署名，按上方更正条目解释；原始提交标题不改写。本次交叉核对的提交由 GitHub 历史继续记录。
 
 <details>
 <summary>展开完整提交日期、标题和链接</summary>
@@ -323,5 +325,7 @@
 | 2026-12-06 14:07 | [349d432](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/349d432b776769b4ad727f9f4389ebcc98fb8cab) | 1240014507 罗力汗: merge PR 6 attribution correction |
 | 2026-12-06 14:12 | [72214bd](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/72214bdf18b41c1e041f1fdd74552bb20781cb0f) | 1240014957 吴明阳: reconcile final documentation and correct archived result descriptions |
 | 2026-12-06 14:21 | [77d262d](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/77d262df2ca9042e31275c943cc1f6d42962f919) | 1240014957 吴明阳: complete branch documentation cleanup and verify archived statistics |
+| 2026-12-06 14:29 | [507b1be](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/507b1be1d74f15672e9ed221cd124f726d055d8b) | 1240014957 吴明阳: reconcile official log dates and complete commit index |
+| 2026-12-06 14:29 | [5726ec0](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/5726ec0300629256570eaff37ebe4933072a098f) | 1240014957 吴明阳: clarify historical log submission status and IPC date |
 
 </details>

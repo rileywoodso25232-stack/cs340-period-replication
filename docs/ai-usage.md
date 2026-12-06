@@ -1,11 +1,24 @@
-# AI usage record
+# AI 使用记录
 
-## 2026-12-06：文档收尾
+按主题日期倒序排列。日期取对应工作的记录日期，入库日期和提交人以[正式进度日志](weekly-log.md)中的 Git 引用为准。人工复核状态按各条已记录的情况保留。
 
+## 2026-12-06：吴明阳文档收尾
+
+- Codex 核对正式周报、成员贡献、本机记录与 AI 使用说明，依据 Git 历史补正可确认的提交日期和操作人。
 - OpenAI Codex对照远端文档、已有配置与归档记录整理修改，吴明阳发起本轮收尾。内容包括纠正过时状态、批次范围和文字与数据不一致之处，并保留已有成员记录。
 - 本轮未重新运行基准实验或干净环境构建；文件引用和文档一致性检查不等于运行验收。修改供组员审核后合并。后续继续完善同一分支的成员记录、结果格式、历史标识和示例范围说明；不新增PR，不自动合并或打标签。独立复算根表77组、深度拓展45组、正式表一9组统计并检查169处相对链接，未发现差异或缺失目标；这是归档数据与文档检查，不是运行验收。
 
-## 2026-12-03 至 2026-12-05：吴明阳深度实验归档与文档整理
+## 2026-12-06：刘竞辰交付核对
+
+提交人为刘竞辰，合并人为吴明阳。[7140f2b](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/7140f2b73891f5ab90b9cb61e0db50a7a2c800b4)、[01133e9](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/01133e95ee776937f0cc9dcfe410b0d866a8db93)。
+
+| Date | Tool | Assistance | Human verification | Scope limitation |
+| --- | --- | --- | --- | --- |
+| 2026-12-06 | OpenAI Codex | Checked commit subjects, file references, and archived counts and prepared the submission review summary | Pending team review | No experiment rerun or new measurements |
+
+## 2026-12-03：吴明阳深度实验材料入库
+
+11 月 13 日执行实验，12 月 3 日提交材料并合并。以下记录归档与后续整理中的 AI 协助。
 
 - 成员：1240014957 吴明阳。
 - 工具：OpenAI Codex。
@@ -16,12 +29,19 @@
 - [归档周报](weekly-log.md)
 - [原始归档合并记录](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/df2ba464f16b1177c6bea97b297140dc108a5239)
 
+## 2026-11-29：罗力汗提交表二图表与英文结果草稿
 
-## 2026-11-22 L1 周期调度最小示例
+- 原提交为 [991cdb6](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/991cdb6ccacd838c98c296d7ee61900236fd46a7)，由吴明阳通过 PR #7 合并。
+- OpenAI Codex 根据已归档的表一、表二结果编写英文 Results 和 Threats to Validity 草稿，
+  从正式表二摘要生成总调度数图和绘图脚本。
+- 图表与正文的数字由 Codex 对照归档数据核验。本次未运行新的基准实验。
+  英文正文和图表待成员审阅后纳入最终报告。
 
-DeepSeek Harness（deepseek-flash）在本机 macOS 上编写并运行
+## 2026-11-22：L1 周期调度最小示例
+
+江贶恒的示例于 11 月 22 日提交，以下为随提交保留的 AI 使用记录及本机验证。DeepSeek Harness（deepseek-flash）在 macOS 上协助编写和运行
 `experiments/l1-period-minimal`：用 pthread 条件变量模拟论文 §3.3 的周期执行，
-以手写调度复现 CVE-2016-1972 的 NPD／UAF／DF，并用 AddressSanitizer 复核三类错误。
+以手写调度演示受该案例启发的空指针解引用、释放后使用和重复释放，并用 AddressSanitizer 复核三类错误。
 该示例用于教学与机制理解，不产生表一／表二的测量数据，也不进入 claim 证据链。
 人工复核待完成。
 
@@ -29,20 +49,13 @@ DeepSeek Harness（deepseek-flash）在本机 macOS 上编写并运行
 | --- | --- | --- | --- | --- |
 | 2026-11-22 | DeepSeek Harness (deepseek-flash) | L1 periodical-execution demo, five hand-written schedules, ASan cross-check, README | Pending human review | macOS teaching demo; no benchmark measurements or baseline comparison |
 
-## 2026-11-29 表二图表与英文报告章节
-
-- OpenAI Codex 根据已归档的表一、表二结果编写英文 Results 和 Threats to Validity 草稿，
-  从正式表二摘要生成总调度数图和绘图脚本。
-- 图表与正文的数字由 Codex 对照归档数据核验。本次未运行新的基准实验。
-  英文正文和图表待成员审阅后纳入最终报告。
-
-## 2026-11-21 表二 PR 主线同步
+## 2026-11-21：表二 PR 主线同步
 
 | Date | Tool | Assistance | Human verification | Scope limitation |
 | --- | --- | --- | --- | --- |
 | 2026-11-21 | OpenAI Codex | Merged main into the Table 2 branch, reconciled both members' records, checked evidence integrity and statistics, and prepared the pull request | Human review pending | Based on archived experiments, clean-machine rebuild remains pending |
 
-## 2026-11-21 表二提交摘要核查
+## 2026-11-21：表二提交摘要核查
 
 | Date | Tool | Assistance | Human verification | Scope limitation |
 | --- | --- | --- | --- | --- |
@@ -52,7 +65,7 @@ DeepSeek Harness（deepseek-flash）在本机 macOS 上编写并运行
 816.67 对论文 816 的差异，并记录 21 次检出和 3 次未检出。
 相关说明见[提交摘要与更正](table2-submission-summary.zh-CN.md)。
 
-## 2026-11-19 表二 reorder 子集（C2）
+## 2026-11-19：表二 reorder 子集（C2）
 
 DeepSeek Harness（deepseek-flash）编写表二配置、运行/导出脚本与测量/对比脚本，
 执行 24 次尝试（4 个 reorder × Period/Serial × 3 次），处理一次 300 秒整轮超时
@@ -64,7 +77,7 @@ DeepSeek Harness（deepseek-flash）编写表二配置、运行/导出脚本与�
 | --- | --- | --- | --- | --- |
 | 2026-11-19 | DeepSeek Harness (deepseek-flash) | Table 2 reorder subset runner, 24 attempts, timeout fix, measurements and comparison | Pending human review | 4 programs, 3 attempts, candidate Serial; not full SCTBench |
 
-## 2026-11-18 阶段 9 控制变量检查
+## 2026-11-18：阶段 9 控制变量检查
 
 DeepSeek Harness（deepseek-flash）编写并执行两个单因素控制实验：15265 单独重复
 （改变交错因素）与同/新 IPC 命名空间重放（改变状态隔离因素），并整理证据与差异分析。
@@ -76,7 +89,7 @@ DeepSeek Harness（deepseek-flash）编写并执行两个单因素控制实验�
 | --- | --- | --- | --- | --- |
 | 2026-11-18 | DeepSeek Harness (deepseek-flash) | Two single-factor checks; evidence export; analysis update | Pending human review | n=10 and n=4; environment and driver identity not isolated |
 
-## 2026-11-18 阶段 8 统计与差异分析
+## 2026-11-18：阶段 8 统计与差异分析
 
 DeepSeek Harness（deepseek-flash）根据正式数据生成 Paper vs Ours 表、差异分析与图表，
 并更新 claims；没有产生新的实验观测。数值来自 `results/processed/summary.csv`，
@@ -88,7 +101,7 @@ DeepSeek Harness（deepseek-flash）根据正式数据生成 Paper vs Ours 表�
 | --- | --- | --- | --- | --- |
 | 2026-11-18 | DeepSeek Harness (deepseek-flash) | Paper vs Ours table, discrepancy analysis, SVG figures, claims verdict | Pending human review | Based on the scoped formal data; no new experiments; 15265 mechanism unresolved |
 
-## 2026-11-18 阶段 7 正式表一 scoped 批次
+## 2026-11-18：阶段 7 正式表一 scoped 批次
 
 DeepSeek Harness（deepseek-flash）编写正式配置与 prepare/run/export 脚本，执行 50 次正式尝试
 （PERIOD 三例 + Serial 两例，各 10 次尝试，48 次纳入统计），处理 dry-run 中止、`invalid_replay`、证据导出与
@@ -99,7 +112,7 @@ DeepSeek Harness（deepseek-flash）编写正式配置与 prepare/run/export 脚
 | --- | --- | --- | --- | --- |
 | 2026-11-18 | DeepSeek Harness (deepseek-flash) | Formal scoped Table 1 runs; 50 attempts and 48 included; invalid-replay handling; evidence export; measurements and descriptive summary | Pending human review | Serial covers 2 of 3 CVEs; 15265 instability documented |
 
-## 2026-11-17 阶段 6 表一 CVE 试跑
+## 2026-11-17：阶段 6 表一 CVE 试跑
 
 DeepSeek Harness（deepseek-flash）审查并修正试跑脚本，执行三个 CVE × 3 次有界试跑、
 15265 dry-run 稳定性诊断（10 次最小预算 + 10 次完整搜索）与 1 次补充重放，导出并校验证据、
@@ -110,29 +123,13 @@ DeepSeek Harness（deepseek-flash）审查并修正试跑脚本，执行三个 C
 | --- | --- | --- | --- | --- |
 | 2026-11-17 | DeepSeek Harness (deepseek-flash) | Stage 6 pilot script fixes; 3 CVE × 3 bounded runs; 15265 dry-run diagnostic; bounded supplementary replay; evidence export and logs | Pending human review | 3 attempts per case, PERIOD only, no formal statistics or Serial comparison |
 
-## 2026-11-15 交接核验
+## 2026-11-15：交接核验
 
-同日后续：Codex 创建 experiments/local-ipc-validation，备份并保留当前改动；在独立 Linux 目录与 IPC 命名空间应用组员补丁，实际执行 PERIOD/Serial 候选各一次 reorder_3 搜索和重放。新增观察包装器记录目标退出状态，完整日志/驱动/失败调度及哈希已导出，原文件哈希不变。Git fetch 超时，尚未同步 main。此次实验人工复核待完成；每方法一次，不作正式统计或速度结论。见[验收证据](../results/raw/local-ipc-validation-20261115/README.md)。以下为此前只读检查记录。
+阶段记录（刘竞辰）：Codex 创建 experiments/local-ipc-validation，备份并保留当前改动；在独立 Linux 目录与 IPC 命名空间应用组员补丁，实际执行 PERIOD/Serial 候选各一次 reorder_3 搜索和重放。新增观察包装器记录目标退出状态，完整日志/驱动/失败调度及哈希已导出，原文件哈希不变。Git fetch 超时，尚未同步 main。此次实验人工复核待完成；每方法一次，不作正式统计或速度结论。见[验收证据](../results/raw/local-ipc-validation-20261115/README.md)。以下为此前只读检查记录。
 
 Codex 辅助读取 GitHub 固定提交、核对论文与日志、编写交接清单及只读 IPC 检查脚本，并导入署名组员的兼容补丁。实际读取本机 ELF DWARF 并执行补丁 dry-run；未运行新实验、未应用补丁、未代发消息或提交。检查脚本初次编码错误已修复；仓库结构检查通过，人工复核待完成。具体证据见 [阶段 5—6 交接核验](stage5-6-handoff.zh-CN.md)。
 
-| Date | Tool | Assistance | Human verification | Scope limitation |
-| --- | --- | --- | --- | --- |
-| 2026-10-23 | OpenAI Codex | Paper-selection discussion; initial repository layout, documentation and helper scripts | Pending team review; check outputs are recorded separately | No experimental findings were generated |
-| 2026-10-27 | OpenAI Codex | Expanded research workflow; local Windows host preflight, WSL prerequisites, pinned source retrieval and a Linux scheduler probe | Pending team review; observed setup states are saved in environment/records/windows-setup/ | No PERIOD build, smoke-test result or research observation has been produced at this stage |
-
-Update this record throughout the project. Record material AI help with code,
-analysis and writing, what was checked by humans, and how it was used. Do not claim
-human review before it occurs. The final English report includes an AI usage
-statement based on this record and the actual contribution history.
-
-## 2026-10-28 更新
-
-| Date | Tool | Assistance | Human verification | Scope limitation |
-| --- | --- | --- | --- | --- |
-| 2026-10-28 | OpenAI Codex | Diagnosed Windows servicing; configured WSL2/LLVM/SVF; executed and archived real bounded smoke runs and replays; organized commit candidates | Team review pending; diagnostics and raw observations retained | Initial environment validation only; no formal replication or Serial comparison |
-
-## 2026-11-05 更新
+## 2026-11-05：更新
 
 <!-- reorder3-compat-20261105 -->
 
@@ -144,8 +141,15 @@ The initial summary parser missed ANSI-prefixed lines and reported zero schedule
 
 Same-day scope also includes the earlier Docker reorder_3 search/replay and three native execution batches: ChatGPT assisted with scripts, output interpretation and write-up; the user executed commands and retained evidence. Earlier PERIOD logs remain historical pre-experiments after the IPC mismatch was identified. Final packaging also reviewed the original conversation, preserved failure excerpts, and prepared browser-upload batches; independent team review is still pending.
 
-## 2026-12-06 - Replication submission review
+## 2026-10-28：更新
 
 | Date | Tool | Assistance | Human verification | Scope limitation |
 | --- | --- | --- | --- | --- |
-| 2026-12-06 | OpenAI Codex | Checked commit subjects, file references, and archived counts and prepared the submission review summary | Pending team review | No experiment rerun or new measurements |
+| 2026-10-28 | OpenAI Codex | Diagnosed Windows servicing; configured WSL2/LLVM/SVF; executed and archived real bounded smoke runs and replays; organized commit candidates | Team review pending; diagnostics and raw observations retained | Initial environment validation only; no formal replication or Serial comparison |
+
+## 2026-10-23 至 2026-10-27：建库与前置检查
+
+| Date | Tool | Assistance | Human verification | Scope limitation |
+| --- | --- | --- | --- | --- |
+| 2026-10-23 | OpenAI Codex | Paper-selection discussion; initial repository layout, documentation and helper scripts | Pending team review; check outputs are recorded separately | No experimental findings were generated |
+| 2026-10-27 | OpenAI Codex | Expanded research workflow; local Windows host preflight, WSL prerequisites, pinned source retrieval and a Linux scheduler probe | Pending team review; observed setup states are saved in environment/records/windows-setup/ | No PERIOD build, smoke-test result or research observation has been produced at this stage |
