@@ -1,7 +1,8 @@
 # 原始实验证据
 
-此目录初始状态下**没有任何实测观测值**。请保留 CSV 表头，
-仅追加真实的数值观测，每行记录一个指标：
+当前目录已有多个独立实验批次，入口见[仓库首页](../../README.md)。原始日志、配置、逐次状态、失败调度和历史停止批次按来源保留。
+
+下列字段仅说明根目录 measurements.csv 使用的长表格式，不代表所有归档都已汇入此表。table1-final及深度拓展有各自的CSV格式，见[处理结果说明](../processed/README.md)。仅追加真实观测，每行记录一个指标：
 
 `experiment_id,claim_id,benchmark,mode,run_id,metric,value,unit,log_path,environment_path`
 

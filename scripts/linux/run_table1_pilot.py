@@ -19,7 +19,28 @@ from datetime import datetime, timezone
 from validate_reorder3_ipc import OBSERVER, protected_ast
 
 REPO = Path(__file__).resolve().parents[2]
-ROOT = Path('/root/cs340-period/source/cb8deb9a176e5bb292d70d46557dd61dc0e98069')
+
+
+def period_root():
+    override = os.environ.get('PERIOD_ROOT') or os.environ.get('ROOT_DIR')
+    return Path(override).resolve() if override else (REPO / 'third_party/PERIOD')
+
+
+def work_dir(subdir, env_var=None):
+    if env_var and os.environ.get(env_var):
+        return Path(os.environ[env_var]).resolve()
+    base = os.environ.get('PERIOD_WORK_DIR')
+    root = Path(base).resolve() if base else (REPO / 'tmp/period-runs')
+    return root / subdir
+
+
+def upstream_commit():
+    if re.fullmatch(r'[0-9a-f]{40}', ROOT.name):
+        return ROOT.name
+    return json.loads((REPO / 'config/upstream.json').read_text(encoding='utf-8'))['commit']
+
+
+ROOT = period_root()
 EXPECTED = {'CVE-2016-7911': 'SEGV', 'CVE-2016-9806': 'double-free',
             'CVE-2017-15265': 'heap-use-after-free'}
 
@@ -110,7 +131,7 @@ def execute(command, cwd, env, label, timeout):
 
 
 def prepare(config):
-    base = Path('/root/cs340-period/pilots')
+    base = work_dir('pilots', 'PERIOD_PILOT_DIR')
     base.mkdir(parents=True, exist_ok=True)
     output = Path(tempfile.mkdtemp(prefix=config['experiment_id'] + '-', dir=str(base)))
     print('Evidence directory: ' + str(output), flush=True)
@@ -130,7 +151,7 @@ def prepare(config):
     if result['exit_code'] or protected_ast((ROOT / 'tool/DBDS/run_PDS.py').read_text(encoding='utf-8')) != protected_ast((driver_dir / 'run_PDS.py').read_text(encoding='utf-8')):
         raise RuntimeError('Patch or protected AST verification failed')
     shutil.copy2(str(patch), str(output / 'period.diff'))
-    manifest = {'status': 'preparing', 'upstream_commit': ROOT.name,
+    manifest = {'status': 'preparing', 'upstream_commit': upstream_commit(),
                 'kernel': platform.release(), 'python': sys.version,
                 'cpu_affinity': sorted(os.sched_getaffinity(0)),
                 'driver_sha256': digest(driver_dir / 'run_PDS.py'),

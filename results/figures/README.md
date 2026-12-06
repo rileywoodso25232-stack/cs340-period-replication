@@ -23,3 +23,10 @@
   的 3 次尝试均未检出，图中保留驱动记录的 10,001。
 - 数据源为[正式批次摘要](../raw/local-table2-local-comparison-20261118/summary_by_case.csv)。
   安装 Matplotlib 后，在仓库根目录运行 `python scripts/make_table2_figure.py` 生成两种格式。
+
+## 吴明阳深度上限实验
+
+- [fig05-depth-schedules.png](fig05-depth-schedules.png) / [fig05-depth-schedules.svg](fig05-depth-schedules.svg) 与 [fig06-depth-errors.png](fig06-depth-errors.png) / [fig06-depth-errors.svg](fig06-depth-errors.svg) 对应 11 月 13 日批次（12 月 3 日归档），分别展示深度上限（`-d 1..5`）与总探索调度数、观察到错误调度数的关系。
+- 数据源：[extension-summary.csv](../processed/extension-summary.csv) 和 [逐轮结果](../processed/extension-per-run.csv)，按 CVE 和深度分组；每设置 3 次完成运行，另保留 2 次中止。`fig06` 绘出了 `CVE-2017-15265` 在 `d=2` 与 `d=5` 处的样本标准差误差棒（n-1）。不要将其替换为 11 月 21 日数据。
+- 绘图脚本：安装 Matplotlib 后，在仓库根目录运行 `python scripts/make_extension_figures.py` 即可从上述归档 CSV 确定性重新生成全部 SVG/PNG（2026-12-06 收尾阶段用该脚本重绘以消除早期静态导出图的标签遮挡并补齐误差棒，底层统计数据未做任何改动）。
+- [实验说明](../../docs/depth-extension-20261113.md)列明 15265 的异常、替补和重放限制；原始实验容器内的运行脚本 `/workdir/runs/run_depth.sh` 仍未在备份中定位。

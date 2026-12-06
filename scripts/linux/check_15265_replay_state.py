@@ -20,7 +20,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from run_table1_pilot import digest, environment, parse_search, save
+from run_table1_pilot import digest, environment, parse_search, save, work_dir
 
 SUBJECT = 'CVE-2017-15265'
 BINARY = '2017-15265'
@@ -92,7 +92,7 @@ def main():
         raise SystemExit('Driver changed')
     observer = pilot / 'observe_driver.py'
 
-    base = Path('/root/cs340-period/controlled')
+    base = work_dir('controlled', 'PERIOD_CONTROLLED_DIR')
     base.mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix='15265-namespace-', dir=str(base)))
     destination = Path(args.destination).resolve()

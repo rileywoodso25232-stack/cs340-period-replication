@@ -19,8 +19,9 @@ import sys
 import tempfile
 import time
 
-ROOT = Path('/root/cs340-period/source/cb8deb9a176e5bb292d70d46557dd61dc0e98069')
 REPO = Path(__file__).resolve().parents[2]
+ROOT = Path(os.environ.get('PERIOD_ROOT') or os.environ.get('ROOT_DIR')
+            or str(REPO / 'third_party/PERIOD')).resolve()
 TARGET_NAME = 'reorder_3_bad'
 HELPERS = {'setup_share_memroy', 'get_info_from_share_memory', 'memmove_pattern_list'}
 ARRAYS = {'SHARE_ARRAY_SIZE', 'kpNumArray', 'kpYieldArray', 'kpLocArray', 'kpOrderArray'}
@@ -89,8 +90,9 @@ def main():
     if os.readlink('/proc/self/ns/ipc') == os.readlink('/proc/1/ns/ipc'):
         raise RuntimeError('Run with unshare --ipc --fork; refusing host IPC namespace')
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-    parent = Path('/root/cs340-period/validation')
-    parent.mkdir(exist_ok=True)
+    work_base = Path(os.environ.get('PERIOD_WORK_DIR') or str(REPO / 'tmp/period-runs')).resolve()
+    parent = Path(os.environ.get('PERIOD_VALIDATION_DIR') or str(work_base / 'validation')).resolve()
+    parent.mkdir(parents=True, exist_ok=True)
     output = Path(tempfile.mkdtemp(prefix='ipc-reorder3-20261115-', dir=str(parent)))
     print('Evidence directory: ' + str(output), flush=True)
     shutil.copy2(str(Path(__file__)), str(output / Path(__file__).name))

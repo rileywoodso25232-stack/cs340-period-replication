@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from run_table1_pilot import (REPO, ROOT, EXPECTED, digest, environment, execute,
-                              parse_search, save)
+                              parse_search, save, upstream_commit, work_dir)
 from validate_reorder3_ipc import OBSERVER, protected_ast
 
 CONFIG_PATH = REPO / 'config/table1-local-runs.json'
@@ -60,7 +60,7 @@ def validate_config(config):
 
 
 def prepare(config):
-    base = Path('/root/cs340-period/formal')
+    base = work_dir('formal', 'PERIOD_FORMAL_DIR')
     base.mkdir(parents=True, exist_ok=True)
     output = Path(tempfile.mkdtemp(prefix=config['experiment_id'] + '-', dir=str(base)))
     print('Evidence directory: ' + str(output), flush=True)
@@ -74,7 +74,7 @@ def prepare(config):
         'experiment_id': config['experiment_id'],
         'config_sha256': digest(CONFIG_PATH),
         'runner_sha256': digest(Path(__file__)),
-        'upstream_commit': ROOT.name,
+        'upstream_commit': upstream_commit(),
         'kernel': os.uname().release,
         'python': sys.version,
         'cpu_affinity': sorted(os.sched_getaffinity(0)),

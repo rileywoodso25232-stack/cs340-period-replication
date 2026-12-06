@@ -1,3 +1,5 @@
+> Working draft: this chapter uses the November 18 scoped Table 1 batch and the Table 2 reorder subset. It does not yet integrate the separate November 21 Table 1 archive or all extensions. It is not a final group report. The final English report is submitted separately.
+
 ## 3. Results
 
 We evaluated the two claims on the subsets described below. Throughout this

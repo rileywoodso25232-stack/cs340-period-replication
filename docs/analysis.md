@@ -255,3 +255,20 @@ The local environment and execution protocols differ from the original experimen
 - [Package SHA256 manifest](../results/audit/table1-final/PACKAGE-SHA256.txt)
 
 On 2026-11-21, all 785 file entries in the package manifest were verified against the GitHub `table1-integration` branch: 785 passed, zero failed. This establishes byte-level archive integrity, not experimental or statistical correctness.
+
+## Documentation corrections — 2026-12-06
+
+The historical pilot README at `results/raw/local-table1-cve-pilot-20261117/README.md`
+contains a mixed-unit entry in its teammate comparison row for CVE-2017-15265.
+The November 14 depth-5 verification summary records three completed attempts
+out of four for that CVE, with buggy-schedule counts 2, 1, 1 (mean 1.333333,
+sample SD 0.577350). Nine of ten is the completion count for the entire
+three-CVE batch, not for this CVE alone. The table's shorthand 96/1 must not be
+read as three identical buggy-schedule counts. See the [original summary](../results/raw/depth5-verification/summary.csv).
+The historical README and raw evidence are retained unchanged.
+
+The same-vs-fresh IPC namespace check above observed ordinary schedule-11
+failures; it did not reproduce the rare early-failure condition. Its small
+sample provides no observed support for the isolation explanation, but does
+not rule out state effects in the rare anomaly. Replay non-confirmation alone
+does not establish that a search observation was not a real transient failure.

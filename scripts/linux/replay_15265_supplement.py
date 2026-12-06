@@ -20,6 +20,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+REPO = Path(__file__).resolve().parents[2]
 SUBJECT = 'CVE-2017-15265'
 BINARY = '2017-15265'
 EXPECTED = 'heap-use-after-free'
@@ -105,7 +106,12 @@ def main():
     destination = Path(opts.destination).resolve()
     if destination.exists():
         raise SystemExit('Destination exists: ' + str(destination))
-    work = Path(tempfile.mkdtemp(prefix='15265-replay-', dir='/root/cs340-period/pilots'))
+    source_root = Path(os.environ.get('PERIOD_ROOT') or os.environ.get('ROOT_DIR')
+                       or str(REPO / 'third_party/PERIOD')).resolve()
+    work_base = Path(os.environ.get('PERIOD_WORK_DIR') or str(REPO / 'tmp/period-runs')).resolve()
+    pilot_base = Path(os.environ.get('PERIOD_PILOT_DIR') or str(work_base / 'pilots')).resolve()
+    pilot_base.mkdir(parents=True, exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix='15265-replay-', dir=str(pilot_base)))
     print('Replay directory: ' + str(work), flush=True)
     save(work / 'replay_manifest.json', {
         'subject': SUBJECT, 'pilot_dir': str(pilot), 'run_dir': str(run_dir),
@@ -137,8 +143,7 @@ def main():
         started = time.monotonic()
         with (attempt / 'replay.log').open('wb') as handle:
             child = subprocess.Popen(command, cwd=str(attempt),
-                                     env=environment(Path('/root/cs340-period/source/cb8deb9a176e5bb292d70d46557dd61dc0e98069'),
-                                                     exits_path),
+                                     env=environment(source_root, exits_path),
                                      stdout=handle, stderr=subprocess.STDOUT, start_new_session=True)
             timed_out = False
             try:

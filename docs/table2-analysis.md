@@ -78,7 +78,7 @@ C2: Period's schedule count grows far more slowly with thread count than Serial'
 - Paper: `%` (no bug) / `L` (10,000 limit) / 0.
 - Ours: 3/3 runs reached 10001 schedules with zero buggy schedules; no first bug.
 - Verdict: **consistent not found**; the one-schedule difference at the limit is
-  a driver counting-boundary detail, not a different outcome.
+  consistent with a counting-boundary difference; the no-detection outcome is unchanged, but the exact counting mechanism requires a corresponding source check.
 - Limitation: a not-found result within the budget is not proof that no bug exists;
   it is a censored observation, reported as such.
 
@@ -92,7 +92,7 @@ C2: Period's schedule count grows far more slowly with thread count than Serial'
    variation are consistent with a candidate-driver identity/order issue; the
    original paper Serial is not available locally.
 4. **Environment**: WSL2 kernel 6.18 vs Ubuntu 18.04; one timeout parameter was
-   raised to 600 s for reorder_5, which affects runtime only, not the metric.
+   raised to 600 s for reorder_5, which changes the completion threshold. The final batch's configuration and stopped evidence are separate; an unchanged depth and schedule budget alone do not prove that every measured outcome is unaffected.
 5. **No controlled check for the reorder_4 first-bug offset**: unlike the 15265
    checks, this discrepancy was not isolated experimentally; it remains a
    documented limitation rather than an explained cause.

@@ -3,12 +3,12 @@
 本仓库用于小组复现 Cheng Wen 等人在 ICSE 2022 发表的论文
 **Controlled Concurrency Testing via Periodical Scheduling**（基于周期调度的受控并发测试）。
 
-**当前发布范围截至表二。Docker 与 WSL2 两条环境路线、表一正式 scoped 批次、表二 reorder 子集、统计和差异分析已有证据，整体为部分复现。**
+**当前归档包含表一、表二子集、深度上限实验及独立教学示例。Docker 与 WSL2 两条环境路线、表一正式 scoped 批次、表二 reorder 子集、统计和差异分析已有证据，整体为部分复现。**
 
 刘竞辰的正式表一共 **50 次尝试、48 次纳入统计**，一次 dry-run 中止与一次无效重放均留存。
 表二覆盖 reorder_3/4/5/10，PERIOD 与 Serial 候选各 3 次，共 24 次搜索，21 次检出并重放确认、3 次未检出。
 C1/C2 均为 partially supported（scoped）。Serial reorder_5 的错误调度均值为 816.67，论文值为 816。
-15265 的早触发机制仍未完全定位。拓展与交付整理安排在下周发布。
+15265 的早触发机制仍未完全定位。已归档深度上限实验及独立教学示例；不同批次分别解释，不合并统计。干净环境重建与主实验重跑仍待验收。
 
 - [表二结果与对照](results/processed/table2-paper-vs-ours.md) · [提交摘要与更正](docs/table2-submission-summary.zh-CN.md)
 - [本机正式表一](results/raw/local-table1-local-runs-20261118-scoped/README.md) · [成员贡献](docs/team.md)
@@ -30,7 +30,7 @@ C1/C2 均为 partially supported（scoped）。Serial reorder_5 的错误调度�
 
 ### Table 1 最终实验归档（2026-11-21）
 
-在已有的 scoped Table 1 实验基础上，本分支进一步归档了三项 CVE 的 PERIOD、Serial-compatible 和 Native 实验材料。
+在已有的 scoped Table 1 实验基础上，仓库进一步归档了三项 CVE 的 PERIOD、Serial-compatible 和 Native 实验材料。
 
 本次归档包括：
 
@@ -53,11 +53,38 @@ C1/C2 均为 partially supported（scoped）。Serial reorder_5 的错误调度�
 
 该结果证明归档文件与校验清单一致，不代表所有实验指标与论文完全一致。实验结论必须结合对应批次、实验配置、候选驱动和已记录的偏差分别解释。
 
+### 深度上限拓展实验
+
+吴明阳于 2026 年 11 月 13 日对三个 CVE 开展深度 1–5 的对照实验，每个设置保留三次完成运行，中止与替补记录单独保留。材料于 2026 年 12 月 3 日归档。
+
+- [实验设置、结果与局限](docs/depth-extension-20261113.md)
+- [原始日志与重放记录](results/raw/ext-depth-2026-11-13/)
+- [逐轮结果](results/processed/extension-per-run.csv)
+- [统计汇总](results/processed/extension-summary.csv)
+
+本批次与 11 月 21 日正式表一实验分别保存，不合并统计。原始运行脚本尚未在备份中找到，完整的干净环境复现流程仍待验证。
+
+
+## 实验批次与阅读入口
+
+下列批次的环境、尝试规则和数据格式不同，请分别引用。
+
+| 批次 | 范围与统计单位 | 结果与证据 |
+| --- | --- | --- |
+| 2026-11-18 scoped 表一 | 50次尝试，48次纳入；PERIOD三个CVE，Serial候选两个CVE | [批次说明](results/raw/local-table1-local-runs-20261118-scoped/README.md)、[对照表](results/processed/table1-paper-vs-ours.md) |
+| 2026-11-21 正式表一归档 | 61次受控尝试、60次完成；PERIOD与Serial-compatible各30次完成 | [归档说明](docs/table1-final/README.md)、[统计](results/processed/table1-final/summary.csv) |
+| Native补充基线 | 三个CVE各3组、每组10000次，共90000次非受控执行；与受控调度分开计量 | [原始记录](results/raw/native-cve-2026-11-14/README.md)、[退出分类](results/processed/table1-final/native-exit-audit.md) |
+| 表二reorder系列 | 四个工作负载×两种方法×3次，共24次搜索 | [批次说明](results/raw/local-table2-local-comparison-20261118/README.md)、[对照表](results/processed/table2-paper-vs-ours.md) |
+| 吴明阳深度上限实验 | 三个CVE×深度1–5；45次完成、另保留2次中止 | [设置、结果与局限](docs/depth-extension-20261113.md) |
+| 江贶恒L1教学示例 | 手写调度演示，不进入表一／表二测量统计 | [示例说明](experiments/l1-period-minimal/README.md) |
+
+其他成员的拓展工作以其实际上传材料为准；[交付核查摘要](docs/replication-submission-review.md)记录了刘竞辰的本地实验概况，对应证据路径仍需补齐。
+
 ## 复现范围
 
-计划缩小实验规模，复现论文表 1 和表 2 中选定的部分行。测量指标包括：
+已按声明的缩减范围复现论文表1和表2的选定子集。测量指标包括：
 首次发现缺陷所需的调度数量、总调度数量、触发缺陷的调度数量；实际运行耗时另行记录。
-最终用例子集应覆盖不同缺陷类型和线程数量，并在正式收集数据前完成选择与记录。
+各批次的用例、方法、重复次数和排除规则见上方入口及对应配置；不同批次不合并统计。
 
 本机已使用 IPC 兼容 Serial 候选开展限定子集对照，驱动与论文基线的完整对应关系仍待证明。
 Native 补充记录按组员独立批次引用，主张和差异分析覆盖已声明的配置及用例范围。
@@ -66,12 +93,12 @@ Native 补充记录按组员独立批次引用，主张和差异分析覆盖已�
 ## 目录说明
 
 ```text
-config/                 固定的上游版本信息与实验配置草案
+config/                 固定上游版本、正式批次配置及示例草案
 docs/                   研究主张、分工、计划、环境、偏差记录与分析
 environment/            实际环境记录与环境搭建说明
 experiments/smoke/      安装验证流程
 experiments/baseline/   主要复现与基线对比实验方案
-experiments/extension/  单因素扩展实验方案
+experiments/extension/  已归档拓展入口与独立候选方案
 scripts/                源码获取、环境采集、仓库检查与统计脚本
 src/                    小组自行编写的适配代码与插桩代码（按需添加）
 third_party/            本地下载的上游源码，不纳入小组 Git 历史
@@ -80,7 +107,7 @@ results/raw/            原始测量数据与被直接引用的小型运行日�
 results/processed/      重新计算的统计结果与论文／本组结果对比表
 results/figures/        根据处理后数据生成的图表
 report/                 英文报告提纲与参考文献
-presentation/           展示计划，等待老师提供单独的展示要求
+presentation/           展示要求与相关材料说明
 .github/                任务和合并请求模板
 ```
 
@@ -106,6 +133,19 @@ python scripts/fetch_upstream.py
 此步骤不会安装 LLVM、编译 PERIOD 或运行测试用例。
 上游代码的来源说明见[第三方代码声明](THIRD_PARTY_NOTICES.md)。
 
+### 常用命令、预期输出与实测耗时
+
+| 场景 | 命令（在仓库根目录执行） | 预期输出 | 实测耗时（宿主机相关） |
+| --- | --- | --- | --- |
+| 仓库完整性与链接检查 | `python scripts/check_repository.py` | 校验必备文件、Python 语法、相对链接与 50 MB 上限 | < 2 s |
+| 统计复算 | `python scripts/summarize.py` | 由 `results/raw/measurements.csv` 输出 77 组统计至 `results/processed/summary.csv` | < 1 s |
+| 生成图表（表一 / 表二 / 深度拓展） | `python scripts/make_table1_figures.py`；`python scripts/make_table2_figure.py`；`python scripts/make_extension_figures.py` | 在 `results/figures/` 输出对应 SVG/PNG（表二与拓展脚本需 Matplotlib） | 各 < 2 s |
+| L1 周期调度教学示例 | `make -C experiments/l1-period-minimal && ./experiments/l1-period-minimal/period_l1` | 5 个手写调度中 4 个触发 NPD/UAF/DF，`safe` 安全退出 | < 1 s（macOS / Linux） |
+| 主实验：表一正式 scoped 批次（Linux） | `PERIOD_ROOT=... PERIOD_WORK_DIR=... bash scripts/linux/run_stage7_formal.sh` | 预检、构建、执行 50 次尝试并导出原始证据 | 单次工具均值：PERIOD 7911 7.27 s、9806 4.59 s、15265 4.01 s；Serial 7911 8.21 s、9806 4.75 s |
+| 主实验：表二 reorder 子集（Linux） | `PERIOD_ROOT=... PERIOD_WORK_DIR=... bash scripts/linux/run_stage_table2.sh` | 执行 4 个 reorder × 2 方法 × 3 次（共 24 次搜索）并导出证据 | 单次工具均值：PERIOD 1.72–120.85 s；Serial `reorder_3/4/5/10` 3.11 / 32.58 / 349.78 / 125.05 s |
+
+> 以上主实验耗时来自已归档的本机 WSL2 实测均值（详见[表一分析](docs/analysis.md)与[表二分析](docs/table2-analysis.md)），不同主机、内核与容器环境会有差异。`scripts/linux/` 中所有脚本默认读取 `PERIOD_ROOT`（默认 `third_party/PERIOD`）与 `PERIOD_WORK_DIR`（默认 `tmp/period-runs`），不包含硬编码的本机绝对路径。
+
 ## PERIOD 环境搭建与安装验证
 
 尽量选择接近原作者实验条件的 Linux 环境。先按[环境搭建说明](environment/README.md)配置，
@@ -120,11 +160,11 @@ python scripts/fetch_upstream.py
 1. 在 `config/` 中固定用例、运行模式、预算、重复次数及错误判定标准。
 2. 按[主实验方案](experiments/baseline/README.md)执行。
 3. 为每次测量保留原始日志和对应的环境记录。
-4. 将真实测量值追加到 `results/raw/measurements.csv`。
+4. 根据对应批次格式保存测量值；根目录 measurements.csv、table1-final和深度拓展CSV不是同一张总表。
 5. 执行 `python scripts/summarize.py` 计算统计结果。
-6. 填写 `results/processed/paper_vs_ours.csv`，并完成[差异分析表](docs/analysis.md)。
+6. 按对应批次的生成脚本更新论文对照表，并完成[差异分析](docs/analysis.md)。
 
-统计脚本要求每组至少包含三次独立运行，输出为 `results/processed/summary.csv`。
+通用统计脚本要求每组至少包含三次独立运行；各批次格式、生成命令和安全的临时输出方法见[处理结果说明](results/processed/README.md)。根summary.csv只覆盖采用其长表格式的批次。
 初始数据为空时，脚本会明确提示没有数据并退出；研究数据中不混入示例观测值。
 
 ## 小组协作与提交
@@ -137,7 +177,7 @@ python scripts/fetch_upstream.py
 中记录实际工作。最终报告使用英文，以 PDF 提交，并包含贡献说明和 AI 使用声明。
 最终交付时，为完成的版本创建 `v1.0` 标签。
 
-报告、展示和 Git 历史分别评分。老师尚未提供详细的展示要求。
+报告、展示和Git历史分别评分。仓库最终检查为2026年12月6日，最终版本需标记v1.0；报告按后续通知于12月15日单独提交。展示要求见[说明](presentation/README.md)。
 
 ## 许可证
 
