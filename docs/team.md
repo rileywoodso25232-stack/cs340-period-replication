@@ -28,5 +28,10 @@ The four account mappings are recorded below. Members should confirm the full sc
 | 1240013942 刘竞辰 | December 6 submission review for Tables 1 and 2 and a written summary of the November 20 local extension | [7140f2b](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/7140f2b73891f5ab90b9cb61e0db50a7a2c800b4), [submission review](replication-submission-review.md) | The repository summary has no raw evidence path for that local extension. |
 | 1240014957 吴明阳 | December 6 integration of the L1 teaching example and correction of the merge attribution | [2cd89c1](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/2cd89c10a96a941f532aa051f3c4b51a50feb39b), [e46b2cb](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/e46b2cb9071c346cacf28d0364485fd40770d627), [weekly log](weekly-log.md) | 江贶恒 authored the original example. 罗力汗 merged the attribution correction in [349d432](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/349d432b776769b4ad727f9f4389ebcc98fb8cab). |
 
+## Historical commit attribution
+
+- [4f902e0](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/4f902e0c3564efbcc3af8c72b65d88194c10b101) revises the weekly log. GitHub attributes it to `MarkWu1218`. The correct student ID and name are **1240014957 吴明阳**.
+- [2cd89c1](https://github.com/rileywoodso25232-stack/cs340-period-replication/commit/2cd89c10a96a941f532aa051f3c4b51a50feb39b) merged PR #6. **1240014957 吴明阳** performed the merge and **1240013815 江贶恒** authored the teaching example. The [weekly log](weekly-log.md) records the attribution correction.
+
 Each member should confirm their individual contribution and account mapping.
 AI-assisted work and pending human review are recorded in [the AI record](ai-usage.md).
