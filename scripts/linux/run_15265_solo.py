@@ -15,7 +15,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from run_table1_pilot import digest, save
+from run_table1_pilot import digest, save, work_dir
 from run_table1_formal import replay_attempt, search_attempt
 
 SUBJECT = 'CVE-2017-15265'
@@ -73,7 +73,7 @@ def main():
     if digest(driver) != manifest['methods']['period']['driver_sha256']:
         raise SystemExit('Driver changed')
 
-    base = Path('/root/cs340-period/controlled')
+    base = work_dir('controlled', 'PERIOD_CONTROLLED_DIR')
     base.mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix='15265-solo-', dir=str(base)))
     destination = Path(args.destination).resolve()

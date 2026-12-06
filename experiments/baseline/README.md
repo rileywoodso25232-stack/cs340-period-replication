@@ -12,17 +12,17 @@
 
 先阅读[环境说明](../../environment/README.md)，确认固定源码、工具链、root/调度权限、Python 3.6、System V IPC及隔离命名空间可用。仓库统计工具使用Python 3.10及以上，和实验运行环境不是同一要求。
 
-在Linux仓库根目录，根据选择执行以下一条，而不是同时运行：
+在Linux仓库根目录，按本机实际路径设置环境变量后执行以下一条（不要同时运行）：
 
 ```bash
-bash scripts/linux/run_stage7_formal.sh
+PERIOD_ROOT=/path/to/PERIOD PERIOD_WORK_DIR=/path/to/work bash scripts/linux/run_stage7_formal.sh
 # 或
-bash scripts/linux/run_stage_table2.sh
+PERIOD_ROOT=/path/to/PERIOD PERIOD_WORK_DIR=/path/to/work bash scripts/linux/run_stage_table2.sh
 ```
 
-两个入口会预检、prepare、run并导出证据，打印日志和新运行目录。它们目前绑定原机器的 /root/cs340-period/source/<commit> 等目录，部分Python运行器也有相应假设。新机器必须先核对这些设置，不能认为只修改一个路径就已完成移植。
+两个入口会预检、prepare、run并导出证据，打印日志和新运行目录。所有 `scripts/linux/` 脚本已移除早期本机路径硬编码，统一通过 `PERIOD_ROOT`（或 `ROOT_DIR`，默认指向仓库内 `third_party/PERIOD`）和 `PERIOD_WORK_DIR`（默认指向 `tmp/period-runs`，已被 `.gitignore` 忽略）配置目录。
 
-上述是已归档批次的代码入口说明；本轮文档整理没有在新环境重跑，也未完成干净环境验收。任何失败应保存原始输出和状态，不用论文预期数字替代实测值。
+上述是已归档批次的代码入口说明；本轮收尾调整未在新环境重跑，也未完成干净环境验收。任何失败应保存原始输出和状态，不用论文预期数字替代实测值。
 
 ## 结果验收
 

@@ -1,13 +1,15 @@
 #!/bin/bash
 # Run after OS dependencies and LLVM 10 extraction. Logs stay on Linux.
 set -euo pipefail
-export ROOT_DIR=/root/cs340-period/source/cb8deb9a176e5bb292d70d46557dd61dc0e98069
+REPO="$(cd "$(dirname "$0")/../.." && pwd)"
+export ROOT_DIR="${PERIOD_ROOT:-${ROOT_DIR:-$REPO/third_party/PERIOD}}"
 export PATH="$ROOT_DIR/clang+llvm/bin:$ROOT_DIR/tool/SVF/Release-build/bin:$PATH"
 export LD_LIBRARY_PATH="$ROOT_DIR/clang+llvm/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export LLVM_DIR="$ROOT_DIR/clang+llvm/lib/cmake/llvm"
 export LLVM_COMPILER=clang
 export CC=clang CXX=clang++
-logs=/root/cs340-period/setup-logs
+WORK_DIR="${PERIOD_WORK_DIR:-$REPO/tmp/period-runs}"
+logs="${PERIOD_SETUP_LOGS:-$WORK_DIR/setup-logs}"
 mkdir -p "$logs"
 trap 'echo "failed at line $LINENO" > "$logs/status"' ERR
 echo python_dependencies > "$logs/status"

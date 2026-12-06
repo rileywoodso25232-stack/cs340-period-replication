@@ -5,13 +5,15 @@ Does not import a driver, run a target, attach IPC, or apply a patch.
 """
 import hashlib
 import json
+import os
 import platform
 import re
 import subprocess
 from pathlib import Path
 
-root = Path('/root/cs340-period/source/cb8deb9a176e5bb292d70d46557dd61dc0e98069')
 repo = Path(__file__).resolve().parents[2]
+root = Path(os.environ.get('PERIOD_ROOT') or os.environ.get('ROOT_DIR')
+            or str(repo / 'third_party/PERIOD')).resolve()
 target = root / 'evaluation/CS/reorder_3/reorder_3_bad'
 dump = subprocess.check_output(['readelf', '--debug-dump=info', str(target)]).decode('utf-8')
 lines = dump.splitlines()

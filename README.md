@@ -133,6 +133,19 @@ python scripts/fetch_upstream.py
 此步骤不会安装 LLVM、编译 PERIOD 或运行测试用例。
 上游代码的来源说明见[第三方代码声明](THIRD_PARTY_NOTICES.md)。
 
+### 常用命令、预期输出与实测耗时
+
+| 场景 | 命令（在仓库根目录执行） | 预期输出 | 实测耗时（宿主机相关） |
+| --- | --- | --- | --- |
+| 仓库完整性与链接检查 | `python scripts/check_repository.py` | 校验必备文件、Python 语法、相对链接与 50 MB 上限 | < 2 s |
+| 统计复算 | `python scripts/summarize.py` | 由 `results/raw/measurements.csv` 输出 77 组统计至 `results/processed/summary.csv` | < 1 s |
+| 生成图表（表一 / 表二 / 深度拓展） | `python scripts/make_table1_figures.py`；`python scripts/make_table2_figure.py`；`python scripts/make_extension_figures.py` | 在 `results/figures/` 输出对应 SVG/PNG（表二与拓展脚本需 Matplotlib） | 各 < 2 s |
+| L1 周期调度教学示例 | `make -C experiments/l1-period-minimal && ./experiments/l1-period-minimal/period_l1` | 5 个手写调度中 4 个触发 NPD/UAF/DF，`safe` 安全退出 | < 1 s（macOS / Linux） |
+| 主实验：表一正式 scoped 批次（Linux） | `PERIOD_ROOT=... PERIOD_WORK_DIR=... bash scripts/linux/run_stage7_formal.sh` | 预检、构建、执行 50 次尝试并导出原始证据 | 单次工具均值：PERIOD 7911 7.27 s、9806 4.59 s、15265 4.01 s；Serial 7911 8.21 s、9806 4.75 s |
+| 主实验：表二 reorder 子集（Linux） | `PERIOD_ROOT=... PERIOD_WORK_DIR=... bash scripts/linux/run_stage_table2.sh` | 执行 4 个 reorder × 2 方法 × 3 次（共 24 次搜索）并导出证据 | 单次工具均值：PERIOD 1.72–120.85 s；Serial `reorder_3/4/5/10` 3.11 / 32.58 / 349.78 / 125.05 s |
+
+> 以上主实验耗时来自已归档的本机 WSL2 实测均值（详见[表一分析](docs/analysis.md)与[表二分析](docs/table2-analysis.md)），不同主机、内核与容器环境会有差异。`scripts/linux/` 中所有脚本默认读取 `PERIOD_ROOT`（默认 `third_party/PERIOD`）与 `PERIOD_WORK_DIR`（默认 `tmp/period-runs`），不包含硬编码的本机绝对路径。
+
 ## PERIOD 环境搭建与安装验证
 
 尽量选择接近原作者实验条件的 Linux 环境。先按[环境搭建说明](environment/README.md)配置，

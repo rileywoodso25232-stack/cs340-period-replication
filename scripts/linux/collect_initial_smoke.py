@@ -2,16 +2,19 @@
 from pathlib import Path
 import hashlib
 import json
+import os
 import re
 import shutil
 import statistics
 import sys
 
-repo = Path(sys.argv[1])
+repo = Path(sys.argv[1]).resolve()
+work_base = Path(os.environ.get('PERIOD_WORK_DIR') or str(repo / 'tmp/period-runs')).resolve()
+smoke_dir = Path(sys.argv[2] if len(sys.argv) > 2 else (os.environ.get('PERIOD_SMOKE_DIR') or str(work_base / 'smoke'))).resolve()
 destination = repo / 'results/raw/local-smoke-20261028'
 destination.mkdir(parents=True, exist_ok=True)
 rows = []
-for run in sorted(Path('/root/cs340-period/smoke').iterdir()):
+for run in sorted(smoke_dir.iterdir()):
     if not run.is_dir() or not (run / 'search.log').exists():
         continue
     target = destination / run.name

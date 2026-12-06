@@ -2,6 +2,15 @@
 
 按主题日期倒序排列。日期取对应工作的记录日期，入库日期和提交人以[正式进度日志](weekly-log.md)中的 Git 引用为准。人工复核状态按各条已记录的情况保留。
 
+## 2026-12-06：v1.0 封板前脚本去硬编码、图表重绘与 README 耗时补充
+
+- 工具：Google Antigravity（Gemini）。
+- 协助范围：
+  - 将 `scripts/linux/` 下 15 个脚本中的本机绝对路径 `/root/cs340-period/...` 参数化为 `PERIOD_ROOT` / `PERIOD_WORK_DIR` 等环境变量（默认回退至仓库内 `third_party/PERIOD` 与 `tmp/period-runs`），未改动任何原始实验日志或 `PACKAGE-SHA256.txt` 归档文件；
+  - 新增 `scripts/make_extension_figures.py`，直接从已归档的 `results/processed/extension-summary.csv` 重新生成 `fig05-depth-schedules.{svg,png}` 与 `fig06-depth-errors.{svg,png}`（消除标签重叠、补齐误差棒）；
+  - 在 `README.md` 补充常用命令、预期输出与已归档实测耗时表，并同步更新 `experiments/baseline/README.md` 与 `results/figures/README.md`。
+- 核验与局限：已运行 `python scripts/check_repository.py`、`python scripts/summarize.py` 及 Python AST 检查，并对生成图像做了人工可视化核对；未在干净 Linux 环境重跑基准实验，人工复核待小组成员确认签字。
+
 ## 2026-12-06：吴明阳文档收尾
 
 - Codex 核对正式周报、成员贡献、本机记录与 AI 使用说明，依据 Git 历史补正可确认的提交日期和操作人。

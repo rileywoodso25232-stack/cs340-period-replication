@@ -125,7 +125,8 @@ def main():
     manifest = json.loads((pilot / 'manifest.json').read_text(encoding='utf-8'))
     if manifest.get('status') not in ('prepared', 'pilot_completed', 'stopped_for_inspection'):
         raise SystemExit('Pilot directory is not usable: ' + str(manifest.get('status')))
-    source_root = Path('/root/cs340-period/source/cb8deb9a176e5bb292d70d46557dd61dc0e98069')
+    source_root = Path(os.environ.get('PERIOD_ROOT') or os.environ.get('ROOT_DIR')
+                       or str(REPO / 'third_party/PERIOD')).resolve()
     if not source_root.is_dir():
         raise SystemExit('Missing source root: ' + str(source_root))
     build = pilot / 'build' / SUBJECT
@@ -141,7 +142,10 @@ def main():
     destination = Path(opts.destination).resolve()
     if destination.exists():
         raise SystemExit('Destination exists: ' + str(destination))
-    work = Path(tempfile.mkdtemp(prefix='15265-diagnostic-', dir='/root/cs340-period/pilots'))
+    work_base = Path(os.environ.get('PERIOD_WORK_DIR') or str(REPO / 'tmp/period-runs')).resolve()
+    pilot_base = Path(os.environ.get('PERIOD_PILOT_DIR') or str(work_base / 'pilots')).resolve()
+    pilot_base.mkdir(parents=True, exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix='15265-diagnostic-', dir=str(pilot_base)))
     print('Diagnostic directory: ' + str(work), flush=True)
     save(work / 'diagnostic.json', {
         'subject': SUBJECT, 'pilot_dir': str(pilot),

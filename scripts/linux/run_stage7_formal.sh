@@ -6,8 +6,11 @@ export LC_ALL=C.UTF-8
 export LANG=C.UTF-8
 
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
-ROOT="/root/cs340-period/source/cb8deb9a176e5bb292d70d46557dd61dc0e98069"
-BASE="/root/cs340-period/formal"
+ROOT="${PERIOD_ROOT:-${ROOT_DIR:-$REPO/third_party/PERIOD}}"
+WORK_DIR="${PERIOD_WORK_DIR:-$REPO/tmp/period-runs}"
+BASE="${PERIOD_FORMAL_DIR:-$WORK_DIR/formal}"
+export PERIOD_ROOT="$ROOT"
+export PERIOD_WORK_DIR="$WORK_DIR"
 TS="$(date +%Y%m%d-%H%M%S)"
 LOG="$BASE/stage7-$TS.log"
 PREP_LOG="$BASE/stage7-$TS-prepare.log"
@@ -45,7 +48,7 @@ import os
 print('affinity:', sorted(os.sched_getaffinity(0)))
 PY
 echo "--- disk ---"
-df -h /root | tail -1
+df -h "$BASE" | tail -1
 echo "--- running drivers (must be empty) ---"
 if pgrep -af 'run_PDS.py|run_OldPDS.py|run_table1_formal.py' | grep -v "pgrep -af"; then
     fail "another driver is running; refusing to interfere"
