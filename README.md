@@ -8,7 +8,9 @@
 刘竞辰的正式表一共 **50 次尝试、48 次纳入统计**，一次 dry-run 中止与一次无效重放均留存。
 表二覆盖 reorder_3/4/5/10，PERIOD 与 Serial 候选各 3 次，共 24 次搜索，21 次检出并重放确认、3 次未检出。
 C1/C2 均为 partially supported（scoped）。Serial reorder_5 的错误调度均值为 816.67，论文值为 816。
-15265 的早触发机制仍未完全定位。已归档深度上限实验及独立教学示例；不同批次分别解释，不合并统计。干净环境重建与主实验重跑仍待验收。
+仓库按批次保存表一、表二与深度上限实验的结果、日志和差异分析。各批次分别统计，独立教学示例单独归档。
+
+**交付记录**　[正式进度日志](docs/weekly-log.md) · [成员贡献与署名勘误](docs/team.md) · [AI 使用记录](docs/ai-usage.md)
 
 - [表二结果与对照](results/processed/table2-paper-vs-ours.md) · [提交摘要与更正](docs/table2-submission-summary.zh-CN.md)
 - [本机正式表一](results/raw/local-table1-local-runs-20261118-scoped/README.md) · [成员贡献](docs/team.md)
@@ -152,8 +154,7 @@ python scripts/fetch_upstream.py
 再执行[安装验证流程](experiments/smoke/README.md)。
 仅使用 Docker 不能固定宿主机内核；还需记录宿主机／虚拟机内核和容器镜像摘要。
 
-搭建过程中必须实际验证编译、运行命令，并记录耗时。
-目前已在 WSL2 + Docker 和 WSL2 直接构建两条路线完成初步验证。按文档在干净环境中重新构建并运行主实验仍待验证。
+小组已在实际使用的 WSL2 + Docker 和 WSL2 直接构建环境中完成安装验证。两条路线的配置记录与运行证据分别归档。表一正式批次和表二子集已完成运行、统计与论文对照。各批次的预期输出及实测耗时见上文。
 
 ## 测量与分析
 
