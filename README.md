@@ -30,7 +30,7 @@ C1/C2 均为 partially supported（scoped）。Serial reorder_5 的错误调度�
 
 ### Table 1 最终实验归档（2026-11-21）
 
-在已有的 scoped Table 1 实验基础上，本分支进一步归档了三项 CVE 的 PERIOD、Serial-compatible 和 Native 实验材料。
+在已有的 scoped Table 1 实验基础上，仓库进一步归档了三项 CVE 的 PERIOD、Serial-compatible 和 Native 实验材料。
 
 本次归档包括：
 
@@ -93,12 +93,12 @@ Native 补充记录按组员独立批次引用，主张和差异分析覆盖已�
 ## 目录说明
 
 ```text
-config/                 固定的上游版本信息与实验配置草案
+config/                 固定上游版本、正式批次配置及示例草案
 docs/                   研究主张、分工、计划、环境、偏差记录与分析
 environment/            实际环境记录与环境搭建说明
 experiments/smoke/      安装验证流程
 experiments/baseline/   主要复现与基线对比实验方案
-experiments/extension/  单因素扩展实验方案
+experiments/extension/  已归档拓展入口与独立候选方案
 scripts/                源码获取、环境采集、仓库检查与统计脚本
 src/                    小组自行编写的适配代码与插桩代码（按需添加）
 third_party/            本地下载的上游源码，不纳入小组 Git 历史
@@ -147,11 +147,11 @@ python scripts/fetch_upstream.py
 1. 在 `config/` 中固定用例、运行模式、预算、重复次数及错误判定标准。
 2. 按[主实验方案](experiments/baseline/README.md)执行。
 3. 为每次测量保留原始日志和对应的环境记录。
-4. 将真实测量值追加到 `results/raw/measurements.csv`。
+4. 根据对应批次格式保存测量值；根目录 measurements.csv、table1-final和深度拓展CSV不是同一张总表。
 5. 执行 `python scripts/summarize.py` 计算统计结果。
-6. 填写 `results/processed/paper_vs_ours.csv`，并完成[差异分析表](docs/analysis.md)。
+6. 按对应批次的生成脚本更新论文对照表，并完成[差异分析](docs/analysis.md)。
 
-统计脚本要求每组至少包含三次独立运行，输出为 `results/processed/summary.csv`。
+通用统计脚本要求每组至少包含三次独立运行；各批次格式、生成命令和安全的临时输出方法见[处理结果说明](results/processed/README.md)。根summary.csv只覆盖采用其长表格式的批次。
 初始数据为空时，脚本会明确提示没有数据并退出；研究数据中不混入示例观测值。
 
 ## 小组协作与提交

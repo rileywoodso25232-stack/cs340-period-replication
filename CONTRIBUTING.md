@@ -21,10 +21,10 @@ in `docs/ai-usage.md`; attribution is not proof of independent contribution.
 3. Make a substantive change: a script, environment record, protocol, or analysis.
 4. Run `python scripts/check_repository.py` and inspect the diff.
 5. Push the branch and open a pull request when team review is useful.
-6. Review and merge before the weekly check; preserve author attribution.
+6. Push meaningful work before the weekly check. Review and merge when ready; weekly push evidence and a merged PR are different requirements. Preserve author attribution.
 
 Before merging, confirm that no one else has changed the same configuration.
-Do not commit credentials, images, build artifacts, or files over 50 MB.
+Do not commit credentials, disk/container images, build artifacts, or files over 50 MB. Small research figures are permitted.
 The size check is a convenience; it does not replace reviewing file contents.
 
 ## Evidence
@@ -41,5 +41,7 @@ timezone and any first-week clarification with the teaching team. Push before th
 deadline; local-only commits do not count. Keep `docs/weekly-log.md` current and
 ensure all four members have substantive commits from their own accounts.
 
-At final delivery, verify the clean-machine procedure, English report/PDF,
-contribution statement, AI statement, log traceability and final `v1.0` tag.
+At repository delivery, verify the documented build/run procedure, contribution
+and AI records, log traceability and final `v1.0` tag. State any clean-machine
+validation still pending. The final English PDF report is submitted separately;
+its contribution and AI statements must agree with the repository evidence.

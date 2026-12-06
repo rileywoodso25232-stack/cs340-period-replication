@@ -1,2 +1,4 @@
 upstream_commit,file_path,change_description,reason,patch_path,group_commit
 unverified,PERIOD/tool/DBDS/run_OldPDS.py,Adapt shared memory ABI layout and uint16 arrays; add segment validation and safer libc access,Match locally compiled runtime ABI while preserving the observed scheduling search logic,docs/table1-final/driver-provenance/serial-compat.diff,643ab140fd9e614db3175511025ad1dbfc06d376
+unverified,PERIOD/tool/DBDS/run_PDS.py,Archived IPC array capacity and layout validation repairs,Apply only after verifying the local runtime ABI; exact paper-driver identity not asserted,src/patches/teammate-ipc-compat/period.diff,9287fe43e351c650e6d48311e9368062b07f07e6
+unverified,PERIOD/tool/DBDS/run_OldPDS.py,Archived IPC array element width and offset compatibility repairs,Separate imported patch provenance from the November 21 driver archive,src/patches/teammate-ipc-compat/serial.diff,9287fe43e351c650e6d48311e9368062b07f07e6

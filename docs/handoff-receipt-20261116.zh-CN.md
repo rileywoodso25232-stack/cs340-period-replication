@@ -1,5 +1,8 @@
 # 组员 Table 1 交接包验收
 
+> 历史记录：2026年11月16日收到特定材料包时的验收记录，不代表当前全组归档完整性。 当前实验范围与阅读入口见[仓库首页](../README.md)；新机器运行边界见[环境说明](../environment/README.md)。
+
+
 2026-11-16；刘竞辰 1240013942，Codex 辅助核对，人工复核待完成。
 
 收到 CS340-Table1-交接.zip，包含 8 个文件：说明、两批 summary、两批日志摘录索引、深度 5 哈希表和 README。原字节归档于 [交接目录](../results/raw/teammate-handoff-20261116/)，压缩包及文件 SHA-256 记录于 [receipt.json](../results/raw/teammate-handoff-20261116/receipt.json)。

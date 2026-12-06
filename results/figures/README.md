@@ -23,3 +23,9 @@
   的 3 次尝试均未检出，图中保留驱动记录的 10,001。
 - 数据源为[正式批次摘要](../raw/local-table2-local-comparison-20261118/summary_by_case.csv)。
   安装 Matplotlib 后，在仓库根目录运行 `python scripts/make_table2_figure.py` 生成两种格式。
+
+## 吴明阳深度上限实验
+
+- [fig05-depth-schedules.png](fig05-depth-schedules.png)与[fig06-depth-errors.png](fig06-depth-errors.png)来自11月13日批次，12月3日随材料归档；分别展示深度与总调度、错误调度的关系。
+- 来源：[extension-summary.csv](../processed/extension-summary.csv)和[逐轮结果](../processed/extension-per-run.csv)，按CVE和深度分组；每设置3次完成运行，另保留2次中止。不要将其替换为11月21日数据。
+- [实验说明](../../docs/depth-extension-20261113.md)列明15265的异常、替补和重放限制。原绘图脚本尚未在此批归档中定位；不声称图片可由本仓库现有通用绘图脚本直接重新生成。

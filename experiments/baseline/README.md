@@ -1,24 +1,33 @@
-# 主复现实验方案（草案）
+# 主复现实验：批次与运行入口
 
-1. 阅读 `docs/claims.md`，在正式运行前确定论文表 1 和表 2 中要复现的具体行。
-   将 `config/experiments.example.json` 复制为有明确名称的正式 JSON 配置文件，
-   记录选择标准、排除的用例、程序路径及输入。
-2. 固定代码／工具版本、错误判定标准、编译参数、CPU 亲和性和运行环境。
-3. 针对每个选定用例，对齐论文的实验预算和指标。
-   参考深度限制为：CVE 示例取 5，SCTBench 取 3；调度预算为 10,000 次。
-4. 使用相同的错误判定标准验证 Native 及其他选定基线。
-   说明基线的运行次数／时间预算如何与 PERIOD 的调度预算对应。
-   如果错误判定标准不同，就不能把缺陷检出差异归因于调度策略。
-5. 每种设置至少独立运行三次（原论文为十次）。
-   每次重置程序状态和输出位置，保留所有尝试，包括失败的运行。
-6. 保存原始日志、完整调用命令、配置、环境和小组仓库提交版本。
-   将真实观测值提取到 `results/raw/measurements.csv`，不得猜测数值。
-7. 运行 `python scripts/summarize.py`。填写论文／本组结果对比表时，
-   使用相同指标和单位，并注明原论文的准确行位置；解释所有未对齐的设置。
-8. 针对每项差异，在 `docs/analysis.md` 中设计并记录控制变量验证。
+本仓库保留独立的表一和表二批次。先选择要复核的批次，不把同名指标跨环境合并。
 
-`run_PDS.py -t` 控制子进程超时，不能代替整体调度预算。
-两种限制都要明确记录。在编写批量实验脚本前，先根据固定版本源码确认参数含义。
+| 批次 | 配置与结果 | 运行入口 |
+| --- | --- | --- |
+| 11月18日scoped表一：PERIOD三个CVE，Serial候选两个CVE | [配置](../../config/table1-local-runs.json)、[证据与协议](../../results/raw/local-table1-local-runs-20261118-scoped/README.md) | scripts/linux/run_stage7_formal.sh |
+| 表二reorder_3/4/5/10，两方法各3次 | [配置](../../config/table2-local-comparison.json)、[证据与协议](../../results/raw/local-table2-local-comparison-20261118/README.md) | scripts/linux/run_stage_table2.sh |
+| 11月21日正式表一归档及Native补充 | [范围与单位](../../docs/table1-final/README.md)、[Serial协议](../../results/raw/table1-serial-formal-20261121/PROTOCOL.txt) | 按归档中的原始脚本与对应环境复核，不用11月18日配置替代 |
 
-运行耗时估计、最终用例、批量实验脚本及经过验证的基线调用命令，
-均需在安装阶段进一步确定。本方案不表示实验已经完成。
+## 已配置Linux环境中的入口
+
+先阅读[环境说明](../../environment/README.md)，确认固定源码、工具链、root/调度权限、Python 3.6、System V IPC及隔离命名空间可用。仓库统计工具使用Python 3.10及以上，和实验运行环境不是同一要求。
+
+在Linux仓库根目录，根据选择执行以下一条，而不是同时运行：
+
+```bash
+bash scripts/linux/run_stage7_formal.sh
+# 或
+bash scripts/linux/run_stage_table2.sh
+```
+
+两个入口会预检、prepare、run并导出证据，打印日志和新运行目录。它们目前绑定原机器的 /root/cs340-period/source/<commit> 等目录，部分Python运行器也有相应假设。新机器必须先核对这些设置，不能认为只修改一个路径就已完成移植。
+
+上述是已归档批次的代码入口说明；本轮文档整理没有在新环境重跑，也未完成干净环境验收。任何失败应保存原始输出和状态，不用论文预期数字替代实测值。
+
+## 结果验收
+
+- 明确深度、调度预算、子进程超时和整轮超时；run_PDS.py的 -t 不代替调度预算。
+- 保存每次尝试、完整命令、驱动和目标哈希、环境、原始日志和失败调度。
+- 检出、未检出、dry-run中止、无效重放与工具错误分别记录。未检出的首次发现指标留空，不填0。
+- 先核对日志与逐次摘要，再按[对应数据格式](../../results/processed/README.md)生成统计。
+- 主张、差值和证据见[表一分析](../../docs/analysis.md)与[表二分析](../../docs/table2-analysis.md)。数字一致不代表全部实现等价。
