@@ -12,6 +12,13 @@ DeepSeek Harness（deepseek-flash）在本机 macOS 上编写并运行
 | --- | --- | --- | --- | --- |
 | 2026-11-22 | DeepSeek Harness (deepseek-flash) | L1 periodical-execution demo, five hand-written schedules, ASan cross-check, README | Pending human review | macOS teaching demo; no benchmark measurements or baseline comparison |
 
+## 2026-11-29 表二图表与英文报告章节
+
+- OpenAI Codex 根据已归档的表一、表二结果编写英文 Results 和 Threats to Validity 草稿，
+  从正式表二摘要生成总调度数图和绘图脚本。
+- 图表与正文的数字由 Codex 对照归档数据核验。本次未运行新的基准实验。
+  英文正文和图表待成员审阅后纳入最终报告。
+
 ## 2026-11-21 表二 PR 主线同步
 
 | Date | Tool | Assistance | Human verification | Scope limitation |
@@ -119,3 +126,9 @@ statement based on this record and the actual contribution history.
 The initial summary parser missed ANSI-prefixed lines and reported zero schedules. It was corrected using final Round footers without rerunning experiments. Original summaries, logs, correction audit and failed tool attempts were retained in their respective evidence/backup locations.
 
 Same-day scope also includes the earlier Docker reorder_3 search/replay and three native execution batches: ChatGPT assisted with scripts, output interpretation and write-up; the user executed commands and retained evidence. Earlier PERIOD logs remain historical pre-experiments after the IPC mismatch was identified. Final packaging also reviewed the original conversation, preserved failure excerpts, and prepared browser-upload batches; independent team review is still pending.
+
+## 2026-12-06 - Replication submission review
+
+| Date | Tool | Assistance | Human verification | Scope limitation |
+| --- | --- | --- | --- | --- |
+| 2026-12-06 | OpenAI Codex | Checked commit subjects, file references, and archived counts and prepared the submission review summary | Pending team review | No experiment rerun or new measurements |
